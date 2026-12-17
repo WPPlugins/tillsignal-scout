@@ -4,7 +4,7 @@ Tags: woocommerce, checkout, alerts, monitoring
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.1
+Stable tag: 0.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -38,6 +38,9 @@ On WordPress 7.0 or later, administrators can optionally select Explain with AI.
 2. Failed orders flagged for review, with the scan history showing the earlier passing run.
 
 == Changelog ==
+
+= 0.1.2 =
+* Fixed singular wording: "1 check needs review", "1 order" and "1 hour".
 
 = 0.1.1 =
 * Initial directory release candidate.

@@ -66,7 +66,7 @@ function dashboard(){
     <?php if($cfg['active'] && (!$next || $next<time()-1800)) echo '<p>Schedule missing or delayed. Check WP-Cron and save settings again.</p>'; ?>
     <div class="grid"><main>
     <section><small>LATEST CHECK</small>
-    <h2><?php echo !$last?'Ready for your first scan':($issues?count($issues).' checks need review':'Enabled checks passed'); ?></h2>
+    <h2><?php echo !$last?'Ready for your first scan':($issues?(count($issues)===1?'1 check needs review':count($issues).' checks need review'):'Enabled checks passed'); ?></h2>
     <?php if($last) echo esc_html(wp_date('j M Y · H:i T',$last['time']).' · '.($last['id']?'Product #'.$last['id']:'Cart test off')); ?>
     <?php foreach($rows as $name=>$detail): ?>
     <div class="line"><div><strong><?php echo esc_html($name); ?></strong><?php if($detail) echo '<p>'.esc_html($detail).'</p>'; ?></div>

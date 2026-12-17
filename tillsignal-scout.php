@@ -3,7 +3,7 @@
  * Plugin Name: TillSignal Scout for WooCommerce
  * Description: Guest checkout probes, failed-order monitoring and incident alerts.
  * Author: Gopal Bogati
- * Version: 0.1.1
+ * Version: 0.1.2
  * Requires PHP: 7.4
  * Requires at least: 6.5
  * Requires Plugins: woocommerce
@@ -97,11 +97,11 @@ function inspect_store($cfg){
     }
     $n=$cfg['threshold'];
     $failed=wc_get_orders(['status'=>['wc-failed'],'date_created'=>'>'.(time()-3600),'limit'=>$n,'return'=>'ids']);
-    $rows['Failed orders']=count($failed)>=$n?"At least $n orders created in the last hour are marked failed. Review gateway logs and order notes.":'';
+    $rows['Failed orders']=count($failed)>=$n?($n===1?"At least 1 order created in the last hour is marked failed.":"At least $n orders created in the last hour are marked failed.")." Review gateway logs and order notes.":'';
     if($cfg['quiet']){
         $h=$cfg['quiet'];
         $paid=wc_get_orders(['date_paid'=>'>'.(time()-3600*$h),'limit'=>1,'return'=>'ids','status'=>['wc-processing','wc-completed']]);
-        $rows['Sales activity']=$paid?'':"No processing or completed orders paid in $h hours. Compare normal demand and check checkout manually.";
+        $rows['Sales activity']=$paid?'':"No processing or completed orders paid in ".($h===1?"1 hour":"$h hours").". Compare normal demand and check checkout manually.";
     }
     if($cfg['product']) probe($cfg['product'],$rows);
     return $rows;
